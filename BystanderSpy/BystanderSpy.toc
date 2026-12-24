@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: |cffc8c8c8Bystander|r|cffff3333Spy|r
+## Notes: Lists nearby enemy players with their class and level (exact or guessed).
+## Version: 1.0.0
+## SavedVariables: BystanderSpyDB
+
+Data.lua
+Core.lua
+UI.lua

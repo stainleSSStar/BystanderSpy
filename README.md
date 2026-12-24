@@ -1,0 +1,60 @@
+# BystanderSpy
+
+Spy-style list of nearby enemy players for **World of Warcraft 3.3.5a** (build 12340): name, class and exact or guessed level.
+
+**[Download the latest release](https://github.com/stainleSSStar/BystanderSpy/releases/latest)** / [Usage](BystanderSpy/README.txt) / [Lua code](BystanderSpy)
+
+![Nearby Enemies, options and player menu](docs/preview.png)
+
+*Rendered outside the game from test data.*
+
+> **Status:** the addon passes its tests on a mock of the 3.3.5a API, but it has not been tried in the real client yet. Please report problems in [Issues](https://github.com/stainleSSStar/BystanderSpy/issues), ideally with the Lua error text (`/console scriptErrors 1`).
+
+## Install
+
+1. Close the game. Download the file ending in `-3.3.5a.zip` from **Assets** in the release.
+2. Extract the `BystanderSpy` folder into `Interface/AddOns` in the game directory. When updating, replace the old folder.
+3. Check that `Interface/AddOns/BystanderSpy/BystanderSpy.toc` exists. Do not rename the folder.
+4. In game, type `/bspy test` to see sample players.
+
+If you use **Code -> Download ZIP**, copy only the inner [BystanderSpy](BystanderSpy) folder into the game.
+
+## Features
+
+- **Nearby Enemies:** name, class and level from the combat log, targets, mouseover and nameplates.
+- **Click to target**, plus a right click menu: Kill on Sight, ignore, report to group.
+- **Alerts:** sound for new enemies, on-screen warnings for stealth and Kill on Sight players.
+- **More lists:** Last Hour, Kill on Sight, Ignored.
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `/bspy` | Show or hide the window |
+| `/bspy test` | Sample players |
+| `/bspy clear` | Clear the nearby list |
+| `/bspy kos Name` | Add or remove Kill on Sight |
+| `/bspy ignore Name` | Add or remove from the ignore list |
+| `/bspy options` | Options |
+| `/bspy reset` | Reset window position |
+
+## How the level is guessed
+
+- `Data.lua` maps about 2,200 class spells and 1,700 item spells to the level they need. The highest one a player uses is the lower bound.
+- If a higher rank exists, the player is probably below its level. That upper bound needs two different abilities, because one low rank may just be downranking.
+- A level read from a target, mouseover or nameplate always wins over a guess.
+
+`tools/build_data.py` regenerates `Data.lua` from Wrath client tables (wago.tools) and class trainer data (AzerothCore).
+
+## Limits
+
+- In combat the game blocks changes to click-to-target buttons, so the list order freezes. Players found during a fight become clickable after it.
+- Only players in combat log, mouseover, target or nameplate range can be seen.
+- New enemies are found from nameplates only when the game colours enemy nameplates by class.
+
+## Tests
+
+```
+pip install lupa
+python tests/run.py
+```
