@@ -4,9 +4,9 @@ Spy-style list of nearby enemy players for **World of Warcraft 3.3.5a** (build 1
 
 **[Download the latest release](https://github.com/stainleSSStar/BystanderSpy/releases/latest)** / [Usage](BystanderSpy/README.txt) / [Lua code](BystanderSpy)
 
-![Nearby Enemies, options and player menu](docs/preview.png)
+![Nearby Enemies, options, player menu and red screen edges](docs/preview.png)
 
-*Rendered outside the game from test data.*
+*Version 1.1.0, rendered outside the game from test data. The red glow is an approximation of the in-game effect.*
 
 > **Status:** the addon passes its tests on a mock of the 3.3.5a API, but it has not been tried in the real client yet. Please report problems in [Issues](https://github.com/stainleSSStar/BystanderSpy/issues), ideally with the Lua error text (`/console scriptErrors 1`).
 
