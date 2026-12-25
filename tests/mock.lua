@@ -106,6 +106,8 @@ function InCombatLockdown() return LOCK end
 do
  local M=getmetatable(UIParent).__index
  function M:RegisterForDrag() end
+ function M:SetBlendMode(m) self.blend=m end
+ function M:SetAlpha(a) assert(a>=0 and a<=1,"alpha "..a) self.alpha=a end
  function M:SetAttribute(k,v) self.attr=self.attr or {} self.attr[k]=v end
  function M:GetScale() return self.scale or 1 end
  function M:GetTop() return 500 end

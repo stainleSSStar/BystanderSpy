@@ -128,7 +128,7 @@ local function syncClicks()
         if win:IsShown() and row:IsShown() and left and top then
             if b.name ~= row.name then
                 b.name = row.name
-                b:SetAttribute("macrotext1", (SLASH_TARGET_EXACT1 or "/target") .. " " .. row.name)
+                b:SetAttribute("*macrotext1", (SLASH_TARGET_EXACT1 or "/target") .. " " .. row.name)
             end
             if b.left ~= left or b.top ~= top or b.scale ~= scale or b.width ~= width then
                 b.left, b.top, b.scale, b.width = left, top, scale, width
@@ -323,6 +323,7 @@ local function openOptions()
     openMenu("Options", function()
         return {
             toggle("Sound alerts", "sound"),
+            toggle("Red screen edges", "edges", function() ns.Flash() end),
             toggle("Stealth warnings", "stealth"),
             toggle("Battlegrounds and arenas", "battlegrounds", ns.UpdateZone),
             toggle("Read nameplates", "plates"),
@@ -418,6 +419,8 @@ local function rowClick(self, button)
         if self.name then openRowMenu(self.name) end
     elseif not self.secure then
         ns.Print("this player can be targeted from the list after combat.")
+    elseif self.name and UnitName("target") ~= self.name:match("^[^-]+") then
+        ns.Print(self.name .. " is too far away or hidden, cannot target.")
     end
 end
 
@@ -438,7 +441,45 @@ local function describe(e)
     return ("%s (%s %s)"):format(e.name, ns.LevelText(e), className(e.class))
 end
 
+-- Red screen edges: the game's own low health glow, pulsing for a few seconds.
+local FLASH_TIME, PULSE = 4, 1
+local edges
+
+function ns.Flash()
+    if not db.edges then
+        if edges then edges:Hide() end
+        return
+    end
+    if not edges then
+        edges = CreateFrame("Frame", nil, UIParent)
+        ns.edges = edges
+        edges:Hide()
+        edges:SetAllPoints(UIParent)
+        edges:SetFrameStrata("FULLSCREEN_DIALOG")
+        edges:EnableMouse(false)            -- clicks go through to the game
+        local t = edges:CreateTexture(nil, "BACKGROUND")
+        t:SetAllPoints()
+        t:SetTexture("Interface\\FullScreenTextures\\LowHealth")
+        t:SetBlendMode("ADD")
+        edges:SetScript("OnUpdate", function(self)
+            local now = GetTime()
+            local left = self.stop - now
+            if left <= 0 then self:Hide() return end
+            local wave = 0.5 - 0.5 * math.cos((now - self.start) / PULSE * 2 * math.pi)
+            self:SetAlpha((0.3 + 0.7 * wave) * min(1, left, (now - self.start) * 4))
+        end)
+    end
+    local now = GetTime()
+    if not edges:IsShown() then             -- another enemy during a flash only makes it longer
+        edges.start = now
+        edges:SetAlpha(0)
+    end
+    edges.stop = now + FLASH_TIME
+    edges:Show()
+end
+
 function ns.OnNew(e)
+    if e.rec.kos or not ns.InBattle() then ns.Flash() end
     if e.rec.kos then
         warn("Kill on Sight: " .. describe(e))
         if db.sound then PlaySoundFile("Sound\\Interface\\RaidWarning.wav") end
@@ -570,7 +611,7 @@ local function createWindow()
         b.index, b.secure = i, true
         b:SetFrameStrata("MEDIUM")
         b:SetFrameLevel(win:GetFrameLevel() + 10)
-        b:SetAttribute("type1", "macro")
+        b:SetAttribute("*type1", "macro")       -- *: also with Shift, Ctrl or Alt held
         b:SetScript("PostClick", rowClick)
         b:Hide()
         clicks[i] = b
@@ -682,6 +723,7 @@ local function test()
             near = true }
     end
     ns.Print("added 5 test players, they disappear by themselves.")
+    ns.Flash()
     setShown(true)
 end
 

@@ -14,7 +14,7 @@ local TYPE_PLAYER = 0x400
 local KEEP_DAYS = 30            -- unlisted players are forgotten after this many days
 
 ns.defaults = {
-    shown = true, locked = false, sound = true, stealth = true, battlegrounds = true, plates = true,
+    shown = true, locked = false, sound = true, edges = true, stealth = true, battlegrounds = true, plates = true,
     autoHide = false, minimap = true, minimapAngle = 200, timeout = 60, rows = 10, scale = 1, width = 230,
 }
 

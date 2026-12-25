@@ -80,7 +80,12 @@ log("SPELL_DAMAGE", "G1", "Frosty", FOE, "ME", "Me", MEFLAG, 42842, "Frostbolt",
 
 -- combat: order frozen, secure buttons untouched (the mock errors otherwise)
 step(0.6)
-local i, b = rowOf("Frosty") eq(b.attr.macrotext1, "/targetexact Frosty") eq(b.attr.type1, "macro")
+local i, b = rowOf("Frosty") eq(b.attr["*macrotext1"], "/targetexact Frosty") eq(b.attr["*type1"], "macro")
+-- left click feedback: silent on success, a message when the game could not target the player
+local said = #CHAT
+UNITS.target = { "G1", "Frosty", "MAGE", player = 1, faction = "Horde", race = "Scourge", level = 80 }
+b.scripts.PostClick(b, "LeftButton") eq(#CHAT, said)
+UNITS.target = nil b.scripts.PostClick(b, "LeftButton") eq(#CHAT, said + 1) assert(CHAT[#CHAT]:find("Frosty is too far"))
 fire("PLAYER_REGEN_DISABLED") LOCK = true
 log("SWING_DAMAGE", "G8", "Late", FOE, "ME", "Me", MEFLAG, 10) step(1)
 eq(rowOf("Frosty"), i) assert(not rowOf("Late"))
@@ -106,7 +111,7 @@ c.scripts.PostClick(c, "RightButton") ns.menu.items[2].scripts.OnClick(ns.menu.i
 assert(e("Late").rec.ignore and not near("Late"))
 log("SWING_DAMAGE", "G8", "Late", FOE, "ME", "Me", MEFLAG, 10) assert(not near("Late"))
 SlashCmdList.BYSTANDERSPY("options")
-for k = 1, 10 do for _ = 1, 4 do ns.menu.items[k].scripts.OnClick(ns.menu.items[k]) end end
+for k = 1, 11 do for _ = 1, 4 do ns.menu.items[k].scripts.OnClick(ns.menu.items[k]) end end
 ns.menu:Hide()
 local nextB, prevB for _, k in ipairs(ns.win.kids) do if k.kind == "Button" and not k.index then if not nextB and k.pts[1][4] == -20 then nextB = k elseif k.pts[1][4] == -34 then prevB = k end end end
 nextB.scripts.OnClick() assert(ns.win.title.text:find("Last Hour")) assert(rowOf("Frosty") and not rowOf("Late"))
@@ -126,6 +131,17 @@ local saved = BystanderSpyDB.realms["Icecrown - Alliance"]
 eq(saved.Frosty.level, 80) eq(saved.Victim.kos, true) assert(not saved.Friend)
 SlashCmdList.BYSTANDERSPY("test") step(1) assert(rowOf("Testmage") and not saved.Testmage)
 SlashCmdList.BYSTANDERSPY("nonsense") SlashCmdList.BYSTANDERSPY("clear")
+
+-- red screen edges: on a new enemy only, off by option, in battlegrounds only for Kill on Sight
+step(5) assert(not ns.edges.shown, "edges fade out")
+local function hit(g, n) log("SWING_DAMAGE", g, n, FOE, "ME", "Me", MEFLAG, 1) end
+hit("G1", "Frosty") assert(ns.edges.shown) step(0.5) assert(ns.edges.alpha > 0.9)
+step(2) hit("G2", "Unknownguy") step(3) assert(ns.edges.shown, "second enemy makes it longer")
+step(2) assert(not ns.edges.shown) hit("G1", "Frosty") assert(not ns.edges.shown, "known enemy")
+ns.db.edges = false ns.ClearNearby() hit("G1", "Frosty") assert(not ns.edges.shown) ns.db.edges = true
+INSTTYPE = "pvp" fire("PLAYER_ENTERING_WORLD") hit("G1", "Frosty") assert(not ns.edges.shown)
+hit("G5", "Victim") assert(ns.edges.shown, "KOS")
+INSTTYPE = "none" fire("PLAYER_ENTERING_WORLD") step(5)
 
 -- a silent combat log is cleared after your own cast
 local before = CLEARS step(2) fire("UNIT_SPELLCAST_SUCCEEDED", "player") step(2) eq(CLEARS, before + 1, "log unblocked")

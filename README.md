@@ -23,7 +23,7 @@ If you use **Code -> Download ZIP**, copy only the inner [BystanderSpy](Bystande
 
 - **Nearby Enemies:** name, class and level from the combat log, targets, mouseover and nameplates.
 - **Click to target**, plus a right click menu: Kill on Sight, ignore, report to group.
-- **Alerts:** sound for new enemies, on-screen warnings for stealth and Kill on Sight players.
+- **Alerts:** red screen edges and a sound for new enemies, on-screen warnings for stealth and Kill on Sight players.
 - **More lists:** Last Hour, Kill on Sight, Ignored.
 
 ## Commands
