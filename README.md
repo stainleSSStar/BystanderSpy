@@ -6,7 +6,7 @@ Spy-style list of nearby enemy players for **World of Warcraft 3.3.5a** (build 1
 
 ![Nearby Enemies, options, player menu and red screen edges](docs/preview.png)
 
-*Version 1.1.0, rendered outside the game from test data. The red glow is an approximation of the in-game effect.*
+*Rendered outside the game from test data. The red glow is an approximation of the in-game effect.*
 
 > **Status:** the addon passes its tests on a mock of the 3.3.5a API, but it has not been tried in the real client yet. Please report problems in [Issues](https://github.com/stainleSSStar/BystanderSpy/issues), ideally with the Lua error text (`/console scriptErrors 1`).
 
@@ -52,9 +52,15 @@ If you use **Code -> Download ZIP**, copy only the inner [BystanderSpy](Bystande
 - Only players in combat log, mouseover, target or nameplate range can be seen.
 - New enemies are found from nameplates only when the game colours enemy nameplates by class.
 
+## Changes in 1.2.0
+
+- New window look: dark steel with a red edge, shared by all Bystander addons. Nothing else changed.
+- The name in the AddOns list is red and gold.
+
 ## Tests
 
 ```
-pip install lupa
+pip install lupa pillow numpy
 python tests/run.py
+python tools/preview.py
 ```

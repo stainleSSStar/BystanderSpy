@@ -24,7 +24,7 @@ local RACE_FACTION = {
 }
 
 function ns.Print(msg)
-    DEFAULT_CHAT_FRAME:AddMessage("|cffff3333BystanderSpy:|r " .. msg)
+    DEFAULT_CHAT_FRAME:AddMessage("|cffff2a2aBystander|r|cffffb02eSpy|r: " .. msg)
 end
 
 ---------------------------------------------------------------------------

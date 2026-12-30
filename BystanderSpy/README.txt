@@ -1,4 +1,4 @@
-BystanderSpy 1.1.0 - WoW 3.3.5a
+BystanderSpy 1.2.0 - WoW 3.3.5a
 
 INSTALL
 Copy the BystanderSpy folder to <WoW>\Interface\AddOns\ and restart the game.

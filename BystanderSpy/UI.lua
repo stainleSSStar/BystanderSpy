@@ -34,12 +34,7 @@ local VIEWS = {
 ---------------------------------------------------------------------------
 -- Helpers
 ---------------------------------------------------------------------------
-local function skin(f, a)
-    f:SetBackdrop({ bgFile = FLAT, edgeFile = FLAT, edgeSize = 1,
-        insets = { left = 1, right = 1, top = 1, bottom = 1 } })
-    f:SetBackdropColor(0, 0, 0, a)
-    f:SetBackdropBorderColor(0.22, 0.22, 0.24, 1)
-end
+local function skin(f, a) ns.Metal.Skin(f, a) end
 
 local function text(parent, size, justify)
     local t = parent:CreateFontString(nil, "OVERLAY")
@@ -279,7 +274,7 @@ local function openMenu(title, build)
         if item.checked == nil then
             b.box:Hide()
         else
-            if item.checked then b.box:SetTexture(1, 0.25, 0.25, 1) else b.box:SetTexture(0.28, 0.28, 0.3, 1) end
+            ns.Metal.Box(b.box, item.checked)
             b.box:Show()
         end
         b:Show()
@@ -571,8 +566,7 @@ local function createWindow()
     head:SetPoint("TOPLEFT", 1, -1)
     head:SetPoint("TOPRIGHT", -1, -1)
     head:SetHeight(TITLE_H - 1)
-    head:SetTexture(FLAT)
-    head:SetGradientAlpha("VERTICAL", 0.05, 0.05, 0.06, 1, 0.19, 0.19, 0.21, 1)
+    ns.Metal.Head(head, win)
     win.title = text(win, 13)
     win.title:SetPoint("TOPLEFT", 6, -4)
     win.empty = text(win, 12)
