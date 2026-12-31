@@ -64,3 +64,9 @@ pip install lupa pillow numpy
 python tests/run.py
 python tools/preview.py
 ```
+
+## Window themes
+
+Options now include **Theme**. Clicking cycles between the classic steel-and-red look and
+five neon themes: Cyan, Pink, Lime, Violet and Amber. The theme changes window plates,
+frames, title bars, buttons, check boxes and the chat prefix color; the choice is saved.

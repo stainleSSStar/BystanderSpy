@@ -325,6 +325,7 @@ local function openOptions()
             toggle("Hide window when empty", "autoHide"),
             toggle("Lock window", "locked"),
             toggle("Minimap button", "minimap", ns.UpdateMinimap),
+            { text = "Theme: " .. ns.Metal.ThemeName(), keep = true, func = function() ns.Metal.NextTheme(db) end },
             cycle("Forget after", "timeout", { 30, 60, 120, 300 }, function(v) return v .. " s" end),
             cycle("Rows", "rows", { 5, 10, 15, 20 }, plain),
             { text = ("Scale: %d%%"):format(db.scale * 100), keep = true, func = function()

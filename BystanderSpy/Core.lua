@@ -15,7 +15,7 @@ local KEEP_DAYS = 30            -- unlisted players are forgotten after this man
 
 ns.defaults = {
     shown = true, locked = false, sound = true, edges = true, stealth = true, battlegrounds = true, plates = true,
-    autoHide = false, minimap = true, minimapAngle = 200, timeout = 60, rows = 10, scale = 1, width = 230,
+    autoHide = false, minimap = true, minimapAngle = 200, timeout = 60, rows = 10, scale = 1, width = 230, theme = "classic",
 }
 
 local RACE_FACTION = {
@@ -24,7 +24,7 @@ local RACE_FACTION = {
 }
 
 function ns.Print(msg)
-    DEFAULT_CHAT_FRAME:AddMessage("|cffff2a2aBystander|r|cffffb02eSpy|r: " .. msg)
+    DEFAULT_CHAT_FRAME:AddMessage("|cff" .. ns.Metal.Hex() .. "Bystander|r|cff" .. ns.Metal.Hex(true) .. "Spy|r: " .. msg)
 end
 
 ---------------------------------------------------------------------------
@@ -449,6 +449,7 @@ local function load()
         if db[k] == nil then db[k] = v end
     end
     ns.db = db
+    ns.Metal.UseTheme(db)
 end
 
 local function login()

@@ -29,3 +29,6 @@ those from the list after the fight.
 COMMANDS
 /bspy   /bspy test   /bspy clear   /bspy kos Name   /bspy ignore Name
 /bspy options   /bspy reset (window position)
+
+WINDOW THEMES
+Options > Theme cycles the classic steel look and five neon themes: Cyan, Pink, Lime, Violet, Amber.
