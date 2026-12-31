@@ -67,6 +67,9 @@ python tools/preview.py
 
 ## Window themes
 
-Options now include **Theme**. Clicking cycles between the classic steel-and-red look and
-five neon themes: Cyan, Pink, Lime, Violet and Amber. The theme changes window plates,
-frames, title bars, buttons, check boxes and the chat prefix color; the choice is saved.
+Options include **Theme**. Clicking cycles through 46 window themes: the classic steel-and-red look,
+25 neon themes (Cyan, Pink, Lime, Violet, Amber, Ice, Magenta, Emerald, Turquoise, Lavender,
+Sun, Flame and more) and 20 cyber themes (Matrix, Terminal, Glitch, Hologram, VHS, Laser, Chrome,
+Neon Noir, Firewall, Darknet, Binary, Arcade, Synthesis, Netrunner, Quantum, Virus, Protocol,
+Implant, Surveillance, Pixel). The theme changes window plates, frames, title bars, buttons,
+check boxes and the chat prefix color; the choice is saved.
