@@ -1,4 +1,10 @@
-BystanderSpy 1.2.0 - WoW 3.3.5a
+BystanderSpy 1.4.1 - WoW 3.3.5a
+
+PRISM WINDOW THEMES
+Pryzmat: Aurora, Pryzmat: Orbity, Pryzmat: Fala: three matching rounded themes
+for all eight Bystander addons, including their configuration panels.
+Choose the same theme name in each addon. They are the first three choices
+after the classic theme. Restart the game after copying the new textures.
 
 INSTALL
 Copy the BystanderSpy folder to <WoW>\Interface\AddOns\ and restart the game.
@@ -30,4 +36,4 @@ COMMANDS
 /bspy   /bspy test   /bspy clear   /bspy kos Name   /bspy ignore Name
 /bspy options   /bspy reset (window position)
 WINDOW THEMES
-Options > Theme cycles 46 window themes: classic steel and red, 25 neon themes and 20 cyber themes.
+Options > Theme cycles 49 window themes: classic steel and red, 25 neon themes and 20 cyber themes.

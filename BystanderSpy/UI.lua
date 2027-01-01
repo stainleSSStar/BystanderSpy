@@ -642,7 +642,7 @@ local function createMenu()
     menu:Hide()
     menu.title = text(menu, 13)
     menu.title:SetPoint("TOPLEFT", 7, -5)
-    menu.title:SetTextColor(1, 0.3, 0.3)
+    ns.Metal.Label(menu.title, 1, 0.3, 0.3)
     menu:SetScript("OnUpdate", function(self, elapsed)
         if MouseIsOver(self) then self.away = 0 return end
         self.away = self.away + elapsed

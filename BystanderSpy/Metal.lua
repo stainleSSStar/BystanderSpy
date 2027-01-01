@@ -1,6 +1,6 @@
 -- Wspolny wyglad okien dodatkow Bystander: ciemna, szczotkowana stal i rozswietlona krawedz.
--- Motywy: klasyczna stal z czerwienia, 25 neonowych i 20 cyberowych (wybor w opcjach dodatku).
--- Tekstury: tools/build_metal.py oraz tools/build_metal_themes.py w repozytorium BystanderView.
+-- Motywy: klasyczna stal, 3 pryzmatyczne, 25 neonowych i 20 cyberowych.
+-- Tekstury: tools/build_metal.py, tools/build_metal_themes.py i tools/build_prism_windows.py (BystanderView).
 local ADDON, ns = ...
 
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\media\\metal_"
@@ -43,6 +43,19 @@ local function addTheme(key, name, a, cyber)
         key = key, name = name, accent = a, tint = lighter, glow = light, cyber = cyber,
         colors = palette(a, cyber), hex = hex(a[1], a[2], a[3]), hex2 = hex(light[1], light[2], light[3]),
     }
+end
+for _, entry in ipairs({
+    { "prismaurora", "Pryzmat: Aurora", { 0.9, 0.45, 1 } },
+    { "prismorbit", "Pryzmat: Orbity", { 0.35, 0.9, 1 } },
+    { "prismwave", "Pryzmat: Fala", { 0.35, 1, 0.8 } },
+}) do
+    addTheme(entry[1], entry[2], entry[3], false)
+    local theme = THEMES[#THEMES]
+    theme.prism = true
+    theme.colors.PLATE = { 0.07, 0.075, 0.11 }
+    theme.colors.FACE = { 0.19, 0.20, 0.27 }
+    theme.colors.WELL = { 0.055, 0.06, 0.09 }
+    theme.colors.LINE = { 0.6, 0.65, 0.8 }
 end
 for _, t in ipairs({
     { "cyan", "Neon: Cyjan", { 0.20, 0.95, 1.00 } }, { "pink", "Neon: Roz", { 1.00, 0.25, 0.78 } },
@@ -104,34 +117,44 @@ local function setPalette(colors)
 end
 
 local function texFor(th, part)
+    if th.prism then return MEDIA .. th.key .. "_" .. part end
     return MEDIA .. (th.classic and "" or "w_") .. part
+end
+
+local function faceBackdrop(frame, theme)
+    frame:SetBackdrop({ bgFile = MEDIA .. (theme.prism and "prism_face" or "face"),
+        edgeFile = theme.prism and texFor(theme, "edge") or FLAT, edgeSize = theme.prism and 3 or 1,
+        insets = { left = 1, right = 1, top = 1, bottom = 1 } })
 end
 
 local function paint(e)
     local f, th = e.f, current()
     if e.kind == "window" then
-        f:SetBackdrop({ bgFile = MEDIA .. "plate", tile = true, tileSize = 128, insets = { left = 0, right = 0, top = 0, bottom = 0 } })
+        f:SetBackdrop({ bgFile = MEDIA .. (th.prism and "prism_plate" or "plate"), tile = not th.prism, tileSize = 128,
+            insets = { left = 0, right = 0, top = 0, bottom = 0 } })
         f:SetBackdropColor(Metal.PLATE[1], Metal.PLATE[2], Metal.PLATE[3], e.alpha)
         if f.metal then
             f.metal:SetBackdrop({ edgeFile = texFor(th, "edge"), edgeSize = EDGE })
-            if th.classic then f.metal:SetBackdropBorderColor(1, 1, 1, 1)
+            if th.classic or th.prism then f.metal:SetBackdropBorderColor(1, 1, 1, 1)
             else f.metal:SetBackdropBorderColor(th.tint[1], th.tint[2], th.tint[3], 1) end
         end
     elseif e.kind == "face" then
-        f:SetBackdrop({ bgFile = MEDIA .. "face", edgeFile = FLAT, edgeSize = 1, insets = { left = 1, right = 1, top = 1, bottom = 1 } })
+        faceBackdrop(f, th)
         local c = e.color or Metal.FACE
         f:SetBackdropColor(c[1], c[2], c[3], e.well and 0.8 or 1)
         f:SetBackdropBorderColor(Metal.LINE[1], Metal.LINE[2], Metal.LINE[3], 1)
     elseif e.kind == "head" then
         e.t:SetTexture(texFor(th, "head"))
-        local v = th.classic and { 1, 1, 1 } or th.tint
+        local v = (th.classic or th.prism) and { 1, 1, 1 } or th.tint
         e.t:SetVertexColor(v[1], v[2], v[3])
     elseif e.kind == "heat" then
         e.t:SetTexture(texFor(th, "heat"))
-        if th.classic then e.t:SetVertexColor(1, 1, 1) else e.t:SetVertexColor(th.accent[1], th.accent[2], th.accent[3]) end
+        if th.classic or th.prism then e.t:SetVertexColor(1, 1, 1) else e.t:SetVertexColor(th.accent[1], th.accent[2], th.accent[3]) end
     elseif e.kind == "lit" then
+        faceBackdrop(f, th)
         local c = e.on and Metal.LIT or Metal.FACE
         f:SetBackdropColor(c[1], c[2], c[3], 1)
+        f:SetBackdropBorderColor(Metal.LINE[1], Metal.LINE[2], Metal.LINE[3], 1)
         if e.label then
             if th.glow then
                 local g, v = th.glow, e.on and 1 or 0.8
@@ -143,9 +166,12 @@ local function paint(e)
         end
     elseif e.kind == "box" then
         e.t:SetTexture(texFor(th, e.on and "on" or "off"))
-        if th.classic then e.t:SetVertexColor(1, 1, 1)
+        if th.classic or th.prism then e.t:SetVertexColor(1, 1, 1)
         elseif e.on then e.t:SetVertexColor(th.accent[1], th.accent[2], th.accent[3])
         else e.t:SetVertexColor(th.tint[1] * 0.6, th.tint[2] * 0.6, th.tint[3] * 0.6) end
+    elseif e.kind == "label" then
+        local color = th.prism and th.glow or e.color
+        e.t:SetTextColor(color[1], color[2], color[3])
     end
 end
 
@@ -170,6 +196,7 @@ function Metal.UseTheme(saved)
     return key
 end
 
+function Metal.IsPrism() return current().prism or false end
 function Metal.ThemeName() return current().name end
 function Metal.Hex(second) return second and current().hex2 or current().hex end
 
@@ -182,6 +209,11 @@ function Metal.NextTheme(saved)
 end
 
 function Metal.OnTheme(f) watches[#watches + 1] = f end
+
+function Metal.Label(label, red, green, blue)
+    local entry = track(label, { kind = "label", t = label, color = { red, green, blue } })
+    paint(entry)
+end
 
 -- Okno: plyta ze stali, a rama lezy na zewnatrz, wiec nie zabiera miejsca zawartosci.
 function Metal.Window(f, alpha)
